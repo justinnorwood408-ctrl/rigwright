@@ -1,0 +1,9 @@
+All recordings in sounds.json are public domain (CC0) from opengameart.org and kenney.nl, cut and layered for this game.
+Main sources: Impact Sounds (Kenney); 37 hits/punches, 40 wet towel hits, 42 snow and gravel footsteps, male hurt sounds,
+Heartbeat (qubodup); 75 breaking/falling/hit sfx (rubberduck); Explosions (EZduzziteh); Mechanical Explosion (Spring Spring);
+Explosion somewhere far (pauliuw); Muffled Distant Explosion (NenadSimic); Grunts of male death and pain (thebardofblasphemy);
+Deep Bone Crack (Zane Little Music); Footsteps Leather, Cloth, Armor (HaelDB); Fantasy Weapons and Apparel (Vehicle);
+Swishes Sound Pack (artisticdude); Mild Wind (Bashar3A); wind1 (Luke.RUSTLTD); Ambient Bird Sounds (isaiah658);
+AMB Outside (Kresiek The Furry); Tree Creaking (AntumDeluge); Steam release (bart); 68 Workshop Sounds (bart).
+Breathing: breath.wav by UncleSigmund, freesound.org/s/30709 (CC0), from clips in the ESC-50 collection.
+Prepared cuts by way of the GodotFall project's CC0 sound folder.

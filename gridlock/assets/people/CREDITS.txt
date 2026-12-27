@@ -1,0 +1,5 @@
+Jake and Bob
+Made for this game from the MakeHuman base mesh, clothes, hair and skins.
+Those are released by the MakeHuman project (Data Collection AB, Joel Palmius, Jonas Hauquier)
+under CC0 1.0: public domain, free to use for anything.
+https://creativecommons.org/publicdomain/zero/1.0/

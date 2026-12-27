@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gridlock</title>
+<meta name="claude:search" content="Gridlock is a first-person sandbox shooter that runs in the browser. Buy guns from a buy menu, from a Glock to an AWP, and fight on four maps: the grid, a suburb, an old town and a forest. Shoot Jake the test dummy, and meet Bob, who talks, begs or fights back, throw props with a physics gun, and build with blocks that snap to the grid.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#171b21">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="Game view"></canvas>
+
+<div id="hud" hidden>
+  <div id="vig"></div>
+  <div id="hurts"></div>
+  <div id="cross" class="aim"><i></i><i></i><i></i><i></i><b></b></div>
+  <svg id="hit" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M-17-17-8-8M17-17 8-8M-17 17-8 8M17 17 8 8"/></svg>
+  <div id="talk" aria-live="off"></div>
+  <div id="feed"></div>
+  <div id="toasts" role="status"></div>
+  <div id="banner"><b></b><span></span></div>
+  <div id="count"></div>
+  <div id="tape" aria-hidden="true"><p><i></i>REC <b id="tapet">00:00:00</b></p><p id="taped"></p><p>GRIDLOCK CAM 04</p></div>
+  <div id="scope" hidden><i></i></div>
+  <div id="fpv" hidden aria-hidden="true"><canvas id="fpvnoise" width="160" height="90"></canvas><i id="fpvline"></i><i id="fpvdot"></i><p class="tl"><span>BAT <b id="fpvbat">100%</b></span><span>SIG <b id="fpvsig">100%</b></span></p><p class="tr">ARMED</p><p class="bl"><span><b id="fpvspd">0</b> km/h</span><span>ALT <b id="fpvalt">0</b> m</span></p><p class="br"><span>HOME <b id="fpvdst">0</b> m</span></p><p class="gone">NO SIGNAL</p></div>
+  <div id="tkd" hidden><kbd>V</kbd> Takedown</div>
+  <div id="near" hidden><kbd>F</kbd> <span></span><em id="nearj" hidden><kbd>J</kbd> Songs</em></div>
+  <div id="purse"><div id="gain"></div><b id="cash">$4,000</b><small><kbd>B</kbd> Buy</small></div>
+  <div id="hp"><b>100</b><i><s></s></i><em id="armor" hidden></em></div>
+  <div id="nades"></div>
+  <div id="mid">
+    <div id="hint"></div>
+    <div id="palette" hidden></div>
+    <div id="slots"><button data-slot="0"><kbd>1</kbd><span>Fennec</span></button><button data-slot="1"><kbd>2</kbd><span>Glock 34</span></button><button data-slot="2"><kbd>3</kbd><span>Physics gun</span></button><button data-slot="3"><kbd>4</kbd><span>Builder</span></button></div>
+  </div>
+  <div id="ammo"><b>36</b><span><em>Fennec</em><small>Automatic</small></span></div>
+  <div id="down"><b>You are down</b><span></span></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button data-t="fire">Fire</button><button data-t="fire2">Fire</button><button data-t="aim">Aim</button><button data-t="jump">Jump</button><button data-t="reload">Reload</button><button data-t="crouch">Crouch</button><button data-t="kick">Kick</button><button data-t="nade">Nade</button><button data-t="drone" hidden>Drone</button>
+  <button data-t="plus" hidden>Next</button><button data-t="minus" hidden>Previous</button><button data-t="colour" hidden>Colour</button><button data-t="leanl" aria-label="Peek left">◀ Peek</button><button data-t="leanr" aria-label="Peek right">Peek ▶</button><button data-t="use" hidden>Use</button><button data-t="songs" data-page="1" hidden>Songs</button>
+  <div class="bar left"><button data-t="pause" data-page="1" aria-label="Pause">II</button><button data-t="menu" data-page="1">Phone</button><button data-t="buy" data-page="1">Buy</button><button data-t="more" data-page="1">More</button></div>
+  <div class="bar right"><button data-t="gun0">Gun</button><button data-t="gun1">Pistol</button><button data-t="gun2">Physics</button><button data-t="gun3">Build</button></div>
+  <div id="more" hidden></div>
+</div>
+<div id="turnme" aria-hidden="true"><b>Turn your phone sideways</b><span>There is more room for the buttons that way.</span></div>
+
+<div id="phone" hidden>
+<aside id="menu" hidden aria-label="Phone">
+  <div id="pbar"><b id="ptime"></b><span><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 9h2v3H1zM5.500 6.500h2V12h-2zM10 4h2v8h-2zM14.500 1h2v11h-2z"/></svg>5G<i></i></span></div>
+  <div id="phome"><p><b id="pclock"></b><span id="pdate"></span></p><div id="tabs" role="tablist"></div></div>
+  <header id="papp" hidden><button id="pback" aria-label="Back to the home screen">‹ Home</button><h1 id="ptitle"></h1></header>
+  <div id="panes" hidden></div>
+  <p id="menunote" hidden></p>
+  <div id="pfoot"><button id="phomebar" aria-label="Home screen"></button><button id="menuclose">Put away</button></div>
+</aside>
+</div>
+
+<section id="songs" hidden aria-label="Songs">
+  <header><h1>Songs</h1><button id="songsclose">Close <kbd>J</kbd></button></header>
+  <div id="songlist"></div>
+</section>
+
+<section id="buy" hidden aria-label="Buy menu">
+  <header><h1>Buy</h1><b id="cashbig"></b><button id="buyclose">Close <kbd>B</kbd></button></header>
+  <div id="buybody"><div id="buycols"></div><aside id="buystats"></aside></div>
+  <p id="buynote">Click something to buy it, or press two numbers: first the column, then the item. Your old gun drops at your feet.</p>
+</section>
+
+<main id="front" data-state="load">
+  <div class="col">
+    <h1 id="head">Gridlock</h1>
+    <p id="lead">A sandbox shooter on four maps. Pick one, buy your guns, shoot the test dummies, and find out whether Bob begs or fights back.</p>
+    <div id="load"><div id="bar" role="progressbar" aria-label="Loading the game" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="loadnote">Starting…</p></div>
+    <div id="go" hidden><button id="play" class="primary">Play</button><button id="tabSettings" aria-expanded="false">Settings</button><button id="full" aria-pressed="false" hidden>Full screen</button></div>
+    <div id="maps" role="group" aria-label="Map" hidden></div>
+    <div id="codes" hidden><label for="code">Code</label><input id="code" type="text" maxlength="24" placeholder="Type a code" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"><button id="codego">Enter</button><p id="codemsg" role="status"></p></div>
+    <section id="controls" hidden></section>
+    <section id="settings" hidden></section>
+  </div>
+</main>
+<noscript><p class="noscript">This game needs JavaScript. Turn it on for this page and reload.</p></noscript>
+<script type="module" src="js/home.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
