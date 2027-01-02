@@ -5,7 +5,7 @@ import { P, V, mk, Std, M, lit, glow, led, add, bx, cyl, pl, tube, extr, live, b
 import { fan } from './fans.js';
 import { makeCooler, lcd } from './coolers.js';
 import { makeGpu } from './cards.js';
-import { makeCpu, makeRam, makeStorage, makePsu, screw, film, driver, pasteBlob, cable } from './bits.js';
+import { makeCpu, writeAthlun, makeRam, makeStorage, makePsu, screw, film, driver, pasteBlob, cable } from './bits.js';
 import { makeCase, caseDim, evoCase } from './cases.js';
 import { makeBoard, boardDim, screwSpots, useLays } from './boards.js';
 import * as X from './textures.js';
@@ -40,13 +40,18 @@ export const HOLD = {   // slide-in direction, resting turn and size on the mat
   ram: { in: [0, 0, 1], rot: [-.1, -.9, 0], s: 1.25 }, gpu: { in: [0, 0, 1.6], rot: [-1.1, .1, .06], s: .95 }, storage: { in: [0, 0, 1], rot: [-.3, .3, 0], s: 1.8 }, psu: { in: [-2.6, 0, 0], rot: [.35, .4, 0], s: 1.05 }, fans: { in: [0, 0, 2.6], rot: [0, .6, 0], s: 1 },
 };
 /* A real model, cloned, with the bits the game has to move added on */
-function tidy(g, n) { const dim = n === 'b550' ? .62 : /^evo_/.test(n) ? .8 : 0; g.scene.traverse(m => { if (!m.isMesh) return; const t = m.material; if (dim && !t.userData.dim) { t.userData.dim = 1; t.color.multiplyScalar(dim); t.side = THREE.DoubleSide; } if (/^(rgb|rgbs|rgb2)$/.test(t.name)) { t.map = null; t.metalness = 0; t.userData.i = .3 + lit.length % 5 * .1; if (!lit.includes(t)) lit.push(t); } if (t.emissiveMap && !embers.includes(t)) embers.push(t); }); }
+function tidy(g, n) { const dim = n === 'b550' ? .62 : /^evo_/.test(n) ? .8 : 0; g.scene.traverse(m => { if (!m.isMesh) return; const t = m.material; if (dim && !t.userData.dim) { t.userData.dim = 1; t.color.multiplyScalar(dim); t.side = THREE.DoubleSide; } if (/^(rgb|rgbs|rgb2)$/.test(t.name)) { t.map = null; t.metalness = 0; t.userData.i = .3 + lit.length % 5 * .1; if (!lit.includes(t)) lit.push(t); } if (n === 'aero4080' && t.name === 'side' && !t.emissiveMap) badge(t); if (t.emissiveMap && !embers.includes(t)) embers.push(t); }); }
 export const embers = [];
+// The coloured AERO badge on the edge of that card lights up. Only the badge: the rest of its picture stays dark.
+function badge(t) {
+  const c = document.createElement('canvas'), W = c.width = 1024, H = c.height = 228, g = c.getContext('2d'), p = [[.095, .69], [.322, .69], [.352, .905], [.127, .905]]; g.fillRect(0, 0, W, H);
+  g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * W, y * H)); g.clip(); g.filter = 'saturate(2.4)'; g.drawImage(t.map.image, 0, 0, W, H); const e = t.emissiveMap = new THREE.CanvasTexture(c); e.flipY = t.map.flipY; e.colorSpace = THREE.SRGBColorSpace; e.wrapS = t.map.wrapS; e.wrapT = t.map.wrapT; e.anisotropy = 4; t.emissive.set('#fff'); t.emissiveIntensity = 0; t.userData.k = 1.5; t.needsUpdate = true;
+}
 export const need = p => { const l = [p?.glb, p?.extra].filter(n => n && !ready(n) && !lost.has(n)); return l.length ? Promise.all(l.map(n => load(n, g => tidy(g, n)).then(g => { if (!g) lost.add(n); return g; }))).then(a => a.some(Boolean)) : null; };
 const lost = new Set();
 function real(cat, p, sticks = LAY.sticks) {
   const src = ready(p.glb).scene, g = new THREE.Group(), put = () => { const o = src.clone(); o.traverse(m => { if (/^rotor/.test(m.name)) m.userData.rotor = true; }); g.add(o); return o; };
-  if (cat === 'ram') { for (const x of sticks) put().position.x = x; return g; } put(); if (cat === 'case') return evoCase(p, g);
+  if (cat === 'ram') { for (const x of sticks) put().position.x = x; return g; } put(); if (cat === 'case') return evoCase(p, g); if (p.id === 'athlun') writeAthlun(g, p);
   if (cat === 'board') {   // moving socket parts and a drive bed, which the scans do not have
     const L = LAYS[p.id], [x, y] = L.cpu, blk = M.plastic('#101113', .55), zif = p.extra && ready(p.extra);
     if (zif) { const o = zif.scene.clone(); o.position.set(x, y, L.sock); g.add(o); }

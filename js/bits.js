@@ -26,10 +26,16 @@ export function makeCpu(c) {
   const T = '#3c4245', top = lt ? .0375 : .0385; lab(g, 'cpu' + c.id, lt ? .24 : .3, lt ? .3 : .3, 768, lt ? 960 : 768, (x, W, H) => {
     x.fillStyle = x.strokeStyle = T; x.textAlign = 'center'; const t = (s, z, y, f = 700, m = W * .94) => { x.font = `${f} ${z}px ${F}`; x.fillText(s, W / 2, y * H, m); };
     if (lt) { t('LTELL® KORE™', 88, .16); t(c.name.split(' ')[1].toUpperCase(), 190, .4); t(`SR${c.id.length}${c.tdp}  ${(c.g / 28 + 1).toFixed(2)}GHZ`, 70, .54, 600); t(`L${c.price}N${c.m}7`, 70, .63, 600); x.lineWidth = 6; x.strokeRect(W * .1, H * .72, W * .17, W * .17); for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) if ((i * 7 + j * 5 + c.g) % 3) x.fillRect(W * .105 + i * W * .018, H * .7245 + j * W * .018, W * .016, W * .016); x.textAlign = 'left'; x.font = `600 62px ${F}`; x.fillText(c.socket, W * .34, H * .79); x.fillText(`${c.cores} cores`, W * .34, H * .87); }
-    else { t('AND', 96, .15); t('ROYZON', 214, .4); t(c.name.slice(7), 118, .56); t(`100-${c.price}0${c.m}`, 62, .69, 600); t(`BF 23${c.cores}4SUS`, 62, .77, 600); t(`${c.socket}  ${c.cores} CORES  ${c.tdp}W`, 58, .85, 600); }
+    else { t('AND', 96, .15); t(c.name.split(' ')[0].toUpperCase(), 214, .4); t(c.name.slice(7), 118, .56); t(`100-${c.price}0${c.m}`, 62, .69, 600); t(`BF 23${c.cores}4SUS`, 62, .77, 600); t(`${c.socket}  ${c.cores} CORES  ${c.tdp}W`, 58, .85, 600); }
   }, 0, 0, top, { roughness: .7, polygonOffset: true, polygonOffsetFactor: -2 });
   add(g, new THREE.CircleGeometry(.012, 3), M.gold(), -w / 2 + .02, -h / 2 + .02, .0072); return bake(g);
 }
+
+// The Athlun is a real model with nothing written on its lid, so it gets its laser writing here
+export const writeAthlun = (g, c) => lab(g, 'lid' + c.id, .3, .3, 768, 768, (x, W, H) => {
+  x.fillStyle = '#4b5155'; x.textAlign = 'left'; const t = (s, z, y, f = 700) => { x.font = `${f} ${z}px ${F}`; x.fillText(s, W * .07, y * H, W * .86); }; t('AND', 112, .17); t('ATHLUN', 196, .42); t('3000G', 124, .58); t(`YD${c.price}00C6M2BF`, 58, .71, 600); t('BF 1942SUS', 58, .79, 600); t('DIFFUSED IN BENCHFORD', 46, .87, 600);
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) if (!i || j === 11 || (i * 7 + j * 5 + i * j) % 3) x.fillRect(W * .7 + i * 15, H * .65 + j * 15, 13, 13);
+}, 0, 0, .0463, { roughness: .6, polygonOffset: true, polygonOffsetFactor: -2 });
 
 /* ------------------------------------------------------------ memory: sticks stand along y with their top edge towards the glass */
 export function makeRam(r, sticks = [.1, .3]) {

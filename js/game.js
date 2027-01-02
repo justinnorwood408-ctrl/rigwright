@@ -232,7 +232,7 @@ function picture(v) { const was = last, c = $('gl'), o = document.createElement(
 // A photo of one part, for shops and reviews on the web. It is taken when somebody first looks at it.
 const orders = []; let taking = false;
 function shot(cat, id) { const p = PARTS[cat] && part(cat, id); if (!p) return null; const c = el('canvas', { width: 372, height: 372 }); c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${p.brand} ${p.name}`); orders.push({ c, from: thumb(cat, p), p }); if (!taking) { taking = true; setTimeout(develop, 30); } return c; }
-function develop() { const left = new Set(queue.map(j => j.c)); for (let i = orders.length; i--;) { const o = orders[i]; if (!left.has(o.from)) { o.c.width = o.from.width; o.c.height = o.from.height; o.c.getContext('2d').drawImage(o.from, 0, 0); o.c.classList.toggle('wide', o.from.classList.contains('wide')); if (K.need(o.p)) orders.push({ ...orders.splice(i, 1)[0], late: 1 }); else orders.splice(i, 1); } } if (queue.length && covered()) shoot(); taking = orders.length > 0; if (taking) setTimeout(develop, queue.length ? 20 : 400); }
+function develop() { const left = new Set(queue.map(j => j.c)); for (let i = orders.length; i--;) { const o = orders[i]; if (!left.has(o.from)) { const f = o.from, n = o.c.width = o.c.height = f.width; o.c.getContext('2d').drawImage(f, 0, (f.height - n) / 2, n, n, 0, 0, n, n); o.c.classList.toggle('wide', o.from.classList.contains('wide')); if (K.need(o.p)) orders.push({ ...orders.splice(i, 1)[0], late: 1 }); else orders.splice(i, 1); } } if (queue.length && covered()) shoot(); taking = orders.length > 0; if (taking) setTimeout(develop, queue.length ? 20 : 400); }
 
 /* The laptop and the USB stick. A new PC has no Windoze on it. The laptop downloads it and writes it on the stick, and the PC starts from that. */
 let lap = null, stk = null, setting = null, aside = 0;
@@ -324,19 +324,20 @@ function studio() {
 // Where the camera stands for each kind of part, to show its best side
 const SIDE = { case: [1.15, .32, 1], board: [.36, .3, 1], cpu: [.3, .32, 1], cooler: [.32, .32, 1], ram: [.32, .3, 1], storage: [.36, .36, 1], gpu: [.66, .36, 1], psu: [.62, .4, 1], fans: [.5, .3, 1] };
 // Look at a part from one side, from just close enough that it fills the photo. Tells how wide it is there, compared with the photo
-function portrait(g, dir) {
+function portrait(g, dir, ax = 1) {   // ax: how much of the width it may use, when the photo is a tall one
   const P = [], inv = new THREE.Matrix4(), t = Math.tan(TC.fov * Math.PI / 360) * .9, C = V(0, 0, 0), D = V(...dir).normalize(), R0 = V(0, 0, 0), U0 = V(0, 0, 0); let d = 20, wide = 0; g.updateMatrixWorld(true);
   g.traverseVisible(o => { if (!o.isMesh) return; if (o.isInstancedMesh && !o.boundingBox) o.computeBoundingBox(); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const { min: a, max: b } = o.isInstancedMesh ? o.boundingBox : o.geometry.boundingBox; for (let i = 0; i < 8; i++) P.push(V(i & 1 ? b.x : a.x, i & 2 ? b.y : a.y, i & 4 ? b.z : a.z).applyMatrix4(o.matrixWorld)); });
   for (let n = 0; n < 6; n++) {
     TC.position.copy(C).addScaledVector(D, d); TC.lookAt(C); TC.updateMatrixWorld(); inv.copy(TC.matrixWorld).invert(); const m = [9, 9, -9, -9], q = V(0, 0, 0);
     for (const p of P) { q.copy(p).applyMatrix4(inv); const z = Math.max(.05, -q.z), x = q.x / z, y = q.y / z; m[0] = Math.min(m[0], x); m[1] = Math.min(m[1], y); m[2] = Math.max(m[2], x); m[3] = Math.max(m[3], y); }
-    R0.setFromMatrixColumn(TC.matrixWorld, 0); U0.setFromMatrixColumn(TC.matrixWorld, 1); C.addScaledVector(R0, (m[0] + m[2]) / 2 * d).addScaledVector(U0, (m[1] + m[3]) / 2 * d); const w = (m[2] - m[0]) / 2, h = (m[3] - m[1]) / 2; wide = w / t; d *= Math.max(w, h) / t;
+    R0.setFromMatrixColumn(TC.matrixWorld, 0); U0.setFromMatrixColumn(TC.matrixWorld, 1); C.addScaledVector(R0, (m[0] + m[2]) / 2 * d).addScaledVector(U0, (m[1] + m[3]) / 2 * d); const w = (m[2] - m[0]) / 2, h = (m[3] - m[1]) / 2; wide = w / t; d *= Math.max(w / ax, h) / t;
   }
   TC.position.copy(C).addScaledVector(D, d); TC.lookAt(C); TC.updateMatrixWorld(); return wide;
 }
 function shoot() {
   const j = queue.shift(); if (!j) return; const nd = K.need(j.p); if (nd) nd.then(g => g && queue.push(j)); if (!TS) studio();
-  const o = K.makeShow(j.cat, j.p), g = new THREE.Group(), was = [U.pcOn.value, U.scrC.value.clone()], dr = o.getObjectByName('door'); if (dr) dr.visible = false; g.add(o); dress(g); TS.add(g); const b = new THREE.Box3().setFromObject(g), c = b.getCenter(V(0, 0, 0)), r = b.getSize(V(0, 0, 0)).length() / 2; g.position.copy(c).negate(); j.c.classList.toggle('wide', portrait(g, SIDE[j.cat]) > .74); const lamp = TV.lamps[0], k = Math.max(.35, r / 3); lamp.position.set(4.5, 9, 9).multiplyScalar(k); lamp.intensity = 420 * k * k; lamp.shadow.camera.near = 6 * k; lamp.shadow.camera.far = 20 * k; lamp.shadow.normalBias = .02 * k; lamp.userData.soft = .9 * k;
+  const o = K.makeShow(j.cat, j.p), g = new THREE.Group(), was = [U.pcOn.value, U.scrC.value.clone()], dr = o.getObjectByName('door'); if (dr) dr.visible = false; g.add(o); dress(g); TS.add(g); const b = new THREE.Box3().setFromObject(g), c = b.getCenter(V(0, 0, 0)), r = b.getSize(V(0, 0, 0)).length() / 2; g.position.copy(c).negate(); const px = S.quality === 'low' ? 372 : 480, hi = j.cat === 'case' ? 1.85 : 1, H = Math.round(px * hi); if (TV.w !== px || TV.h !== H) { TV.size(px, H, 1, S.quality === 'low' ? 1 : 2); TC.aspect = px / H; TC.updateProjectionMatrix(); } j.c.classList.toggle('wide', portrait(g, SIDE[j.cat], hi > 1 ? .8 / hi : 1) > .74 && hi === 1);   // cases get a tall photo, like their cards
+  const lamp = TV.lamps[0], k = Math.max(.35, r / 3); lamp.position.set(4.5, 9, 9).multiplyScalar(k); lamp.intensity = 420 * k * k; lamp.shadow.camera.near = 6 * k; lamp.shadow.camera.far = 20 * k; lamp.shadow.normalBias = .02 * k; lamp.userData.soft = .9 * k;
   U.pcOn.value = 0; U.scrC.value.setRGB(0, 0, 0); const lt = j.p.glow ? .9 : 0; for (const m of K.lit) paintGlow(m, (.55 + (m.userData.i || 0) * .28) % 1, .9, lt); if (j.cat === 'cooler') K.lcd.draw(1500, { on: 1, temp: 38, hue: 200 }); TV.stir(); for (let i = 0; i < (S.quality === 'low' ? 1 : 14); i++) { R.shadowMap.needsUpdate = true; TV.render(0, false); } [U.pcOn.value] = was; U.scrC.value.copy(was[1]); TV.read(j.c); TS.remove(g); lights(performance.now() / 1000); if (j.cat === 'cooler') K.lcd.draw(1500, { on: power, temp: 38, hue: S.light.hue }); R.shadowMap.needsUpdate = true; view.stir();
 }
 function ui(toWires) {
@@ -403,7 +404,7 @@ function touchDesk(o) { down = null; while (o.parent && o !== lap && o !== stk) 
 const hueC = new THREE.Color(), offC = new THREE.Color();
 function lights(t) {
   const L = S.light, sat = L.sat ?? .95, hue = i => (L.hue / 360 + (L.mode === 'spectrum' ? t * .12 + i * .5 : L.mode === 'wave' ? Math.sin(t * 1.3 - i * 5) * .05 : 0) + 2) % 1, amp = L.mode === 'breathe' && !calm ? .35 + .65 * (.5 + .5 * Math.sin(t * 1.8)) : L.mode === 'wave' ? .85 + .15 * Math.sin(t * 1.6 - i0) : 1, lits = Object.values(sel()).filter(p => p.glow).length;
-  for (const m of K.lit) paintGlow(m, hue(m.userData.i || 0), sat, power * amp); for (const m of K.embers) m.emissiveIntensity = power * amp * .8; K.led.emissive.setRGB(1.6 * power, 1.2 * power, .5 * power);
+  for (const m of K.lit) paintGlow(m, hue(m.userData.i || 0), sat, power * amp); for (const m of K.embers) m.emissiveIntensity = power * amp * (m.userData.k || .8); K.led.emissive.setRGB(1.6 * power, 1.2 * power, .5 * power);
   inner.forEach((l, i) => { l.color.setHSL(hue(i * .5 + .2), lits ? sat * .85 : .1, .6); l.intensity = power * amp * (lits ? 1.6 + lits * .8 : .5); }); U.glow.value.setHSL(hue(.4), lits ? sat * .8 : .05, .55).multiplyScalar(power * amp * (lits ? .05 + lits * .035 : .02));
 }
 // A lit piece keeps its own colour while the machine is off, and darkens under its light so the light colour stays clean
