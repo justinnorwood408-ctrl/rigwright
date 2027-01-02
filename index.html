@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Rigwright</title>
-<meta name="claude:search" content="Rigwright is a 3D PC building game and simulator. Take client jobs or build freely with parody-brand parts and cases: take off the side panel, open the socket, drive screws, squeeze thermal paste, run cables, then power on, install the system and benchmark. In a free build you can then use the finished computer: a desktop with a taskbar, search, apps you can pin, a full settings app, files, paint, mail, a photo tool, a drum machine, a parody web browser and a parody game store and a separate block-game launcher, with ten playable games between them, including an endless block survival world, a sandbox shooter with physics, a round-based shooter, a battle royale, a rooftop zombie game and a visual novel. Many parts, and the white gaming PC on the title screen, are real 3D models. It is set at a realistic workbench. Similar to PC Building Simulator.">
+<meta name="claude:search" content="Rigwright is a 3D PC building game and simulator. Do client jobs, each in three ways from easy to hard, or build freely: pick parody-brand parts, drive screws, squeeze thermal paste, run cables and power on. Make a system install stick on the laptop, set up the PC, then use it: a desktop with files, paint, mail and settings, a parody web browser with search, an encyclopedia and videos, a game store and ten playable games, including an endless block survival world and a sandbox shooter. Nine realistic desk setups. Similar to PC Building Simulator.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/web.css">
 <link rel="stylesheet" href="css/pc.css">
 <link rel="stylesheet" href="css/delve.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -32,6 +35,7 @@
       <p id="pitch">Build computers by hand for people who need them. Every screw, every cable, one good squeeze of paste.</p>
       <p id="wait" role="status">Opening the workshop…</p>
       <div id="go" hidden><button id="play" class="main">Start the first job</button><button id="free">Free build</button><button id="this">Build this PC</button></div>
+      <div id="rooms" hidden></div>
     </div>
     <div id="dock"><p id="hint" role="status"></p><div id="acts"></div></div>
   </div>

@@ -1,8 +1,16 @@
 # Rigwright
 
-A PC building game that runs in your browser. Take off the side panel, fit the parts, drive every screw, squeeze the thermal paste and run the cables. Then press the power button and use the computer you built: it has its own desktop, web browser, game store and ten games.
+A PC building game that runs in your browser. Take off the side panel, fit the parts, drive every screw, squeeze the thermal paste and run the cables. Put the system on it with a USB stick you make on the laptop. Then use the computer you built: it has its own desktop, web browser, game store and ten games.
+
+![A white gaming PC on a desk in late sunlight, next to a monitor and a keyboard](img/setups/sunlit.webp)
 
 **[Play it online](https://claude.ai/artifact/EPsmHba6aKMsnEN63zah8T)**
+
+## What you can do
+
+- **Do jobs for eight clients.** Each job can be done in three ways, from easy to hard, and lots of different PCs work for each one. Parts that can finish the job have a green tick in the shop.
+- **Build freely** with no budget, and change the setup around you. There are nine desks, from a sunny window to a dark room with neon.
+- **Use the computer.** Search the web, draw, take photos of your PC, change every setting, and install games from the store.
 
 ## Play this copy
 
@@ -19,11 +27,12 @@ You need the internet, because the 3D library (three.js) and the fonts load from
 | Folder | What it holds |
 | --- | --- |
 | `js`, `css`, `img` | The PC building game, the computer inside it and its apps |
+| `rooms` | The nine desks, with their light already worked out |
 | `js/delve` | Duskdelve, the block survival game |
 | `gridlock` | Gridlock, a sandbox shooter that also runs by itself at `/gridlock/` |
-| `models` | The 3D parts |
+| `models` | The 3D parts, the laptop, the mouse and the USB stick |
 
-There is nothing to build or install. The files are plain JavaScript modules, so you can change one and reload the page.
+There is nothing to build or install. The files are plain JavaScript modules, so you can change one and reload the page. The jobs and all of the parts are in `js/data.js`. `js/solve.js` tries out PCs, so a new job can be checked to make sure that it can be done.
 
 ## Who made the 3D models
 
@@ -41,7 +50,7 @@ Many of the parts are real models that other people shared. Some were resized, r
 | [M.2 SSD](https://sketchfab.com/3d-models/m2-ssd-free-9965ed46375b49ee9b6f13c072fb51b4) | PolyDavid | CC BY 4.0 |
 | Screwdriver rawscan | Andrea Spognetta (Spogna) | Free 3D model, says the file |
 
-These also came from Sketchfab, but the files do not say who made them: Corsair RM1000e 1000W PSU, PSU (power supply unit), Motherboards, Procesador o CPU con zócalo, Free Intel CPU, Intel CPU socket, AMD 9800X3D CPU (super low poly), AM4 CPU (free) and Gaming computer. If one of them is yours, please open an issue so it can be credited or taken out.
+These also came from Sketchfab, but the files do not say who made them: Corsair RM1000e 1000W PSU, PSU (power supply unit), Motherboards, Procesador o CPU con zócalo, Free Intel CPU, Intel CPU socket, AMD 9800X3D CPU (super low poly), AM4 CPU (free), Gaming computer, ASUS ROG Astral RTX5090 White, Gigabyte RTX 4080 Aero, NVIDIA GeForce RTX 3090 GPU, GeForce RTX 4090 Founders Edition, Computer mouse, HP EliteBook 845 G8 and USB stick. If one of them is yours, please open an issue so it can be credited or taken out.
 
 The people, guns and trees in the games are by [Quaternius](https://quaternius.com), and the treasure chest is by Quaternius or [Kenney](https://kenney.nl), all CC0. Everything in Gridlock is credited in the `CREDITS.txt` and `LICENSE` files inside its folder.
 

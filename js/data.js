@@ -73,8 +73,12 @@ export const PARTS = {
     { id: 'gale', brand: 'Nvidio', name: 'GeFors RTZ 4070 Ti', tag: 'RTZ 4070 Ti', price: 450, g: 88, tdp: 215, len: 280, fans: 2, th: .5, db: 29, col: '#3c3f41', acc: '#c3c8ca', glow: 1 },
     { id: 'trio', brand: 'NSI', name: 'GeFors RTZ 3080 Gaming X Trio', tag: 'RTZ 3080', price: 520, g: 94, tdp: 320, len: 323, fans: 3, th: .56, db: 31, col: '#2c2e30', acc: '#c3c8ca', glow: 1, glb: 'nsi3080', plug: [2.87, -.07, 1.32] },
     { id: 'snow', brand: 'Azus', name: 'ROC Strixx RTZ 3090 White OC', tag: 'RTZ 3090', price: 790, g: 108, tdp: 350, len: 330, fans: 3, th: .57, db: 31, col: '#e4e5e5', acc: '#ffffff', glow: 1, glb: 'evo_gpu', plug: [2.46, -.05, 1.3] },
+    { id: 'foun30', brand: 'Nvidio', name: 'GeFors RTZ 3090 Founders', tag: 'RTZ 3090', price: 760, g: 106, tdp: 350, len: 313, fans: 2, th: .59, db: 30, col: '#8d8a84', acc: '#c9c6bf', glb: 'n3090', plug: [1.66, -.257, 1.36] },
     { id: 'magma', brand: 'AND', name: 'Raydeon RX 7900 XT', tag: 'RX 7900 XT', price: 720, g: 116, tdp: 300, len: 325, fans: 3, th: .55, db: 34, col: '#1a1a1b', acc: '#d8232a', glow: 1 },
+    { id: 'aero', brand: 'Gigabite', name: 'RTZ 4080 Aero OC White', tag: 'RTZ 4080', price: 1040, g: 130, tdp: 320, len: 343, fans: 3, th: .69, db: 28, col: '#eceef0', acc: '#9cc8ee', glow: 1, glb: 'aero4080', plug: [2.07, -.02, 1.36] },
     { id: 'tempest', brand: 'Azus', name: 'ROC Strixx RTZ 4090', tag: 'RTZ 4090', price: 1290, g: 156, tdp: 410, len: 357, fans: 3, th: .7, db: 34, col: '#34373a', acc: '#d3cdbf', glow: 1, glb: 'roc4090', plug: [1.9, -.06, 1.4] },
+    { id: 'foun40', brand: 'Nvidio', name: 'GeFors RTZ 4090 Founders', tag: 'RTZ 4090', price: 1390, g: 154, tdp: 410, len: 306, fans: 2, th: .57, db: 32, col: '#8d8a84', acc: '#c9c6bf', glb: 'fe4090', plug: [1.757, -.06, 1.25] },
+    { id: 'astral', brand: 'Azus', name: 'ROC Astrol RTZ 5090 White', tag: 'RTZ 5090', price: 2490, g: 205, tdp: 560, len: 356, fans: 4, th: .67, db: 33, col: '#eceef0', acc: '#b9c4ff', glow: 1, glb: 'astral', plug: [2.2, -.05, 1.35] },
   ],
   psu: [
     { id: 'p450', brand: 'Korsair', name: 'CX450', price: 42, w: 450, db: 27, col: '#26282a' },
@@ -88,22 +92,24 @@ export const PARTS = {
     { id: 'basic', brand: 'Artic', name: 'P12, pair', price: 14, n: 2, air: .8, db: 28, frame: '#1f2123', blade: '#34383b' },
     { id: 'hush', brand: 'Noctuo', name: 'NF-A12, trio', price: 42, n: 3, air: 1.5, db: 20, frame: '#cbb79a', blade: '#6d4a35' },
     { id: 'halo', brand: 'Lion Li', name: 'UniFan RGB, trio', price: 58, n: 3, air: 1.4, db: 26, frame: '#eceded', blade: '#dfe5e6', glow: 1 },
+    { id: 'octa', brand: 'Thermalrite', name: 'Octagon RGB, trio', price: 49, n: 3, air: 1.4, db: 25, frame: '#17181a', blade: '#c4c9ce', glow: 1, style: 'octa' },
+    { id: 'zigzag', brand: 'Montek', name: 'RX120 Zigzag, trio', price: 45, n: 3, air: 1.3, db: 27, frame: '#eceded', blade: '#e6eaec', glow: 1, style: 'zig' },
     { id: 'seven', brand: 'Azus', name: 'ROC Strixx RGB White, seven', price: 139, n: 7, air: 2.1, db: 27, frame: '#eceded', blade: '#f4f5f5', glow: 1, glb: 'evo_fans' },
   ],
 };
 // The white PC on the title screen, part by part
 export const SHOWN = { case: 'evo', board: 'z690', cpu: 'alder', cooler: 'x73', ram: 'dom64', storage: 'evo', gpu: 'snow', psu: 'rn1000', fans: 'seven' };
 // Versions of each case. The first is the standard one; the rest change only what they list.
-const W = { body: '#e8e8e6', inner: '#dededc' };
+const W = { body: '#e8e8e6', inner: '#dededc', hue: 'white' };   // hue: the colour a client would call it
 export const VERSIONS = {
-  nook: [{ v: 'steel', ver: 'Black' }, { v: 'white', ver: 'White', ...W, note: 'Small tower with side grips, white' }, { v: 'pink', ver: 'Pink', body: '#dba0ad', inner: '#dba0ad', price: 62, note: 'Small tower with side grips, pink' }],
-  postbox: [{ v: 'red', ver: 'Red' }, { v: 'cream', ver: 'White', ...W, style: '' }, { v: 'taxi', ver: 'Orange', body: '#d8731c', inner: '#d8731c', style: '' }, { v: 'navy', ver: 'Cyan', body: '#2a8fa3', inner: '#2a8fa3', style: '' }],
+  nook: [{ v: 'steel', ver: 'Black' }, { v: 'white', ver: 'White', ...W, note: 'Small tower with side grips, white' }, { v: 'pink', ver: 'Pink', body: '#dba0ad', inner: '#dba0ad', hue: 'pink', price: 62, note: 'Small tower with side grips, pink' }, { v: 'red', ver: 'Red', body: '#a5201d', inner: '#2b2d31', hue: 'red', price: 62, note: 'Small tower with side grips, red' }],
+  postbox: [{ v: 'red', ver: 'Red', hue: 'red' }, { v: 'cream', ver: 'White', ...W, style: '' }, { v: 'taxi', ver: 'Orange', body: '#d8731c', inner: '#d8731c', style: '' }, { v: 'navy', ver: 'Cyan', body: '#2a8fa3', inner: '#2a8fa3', style: '' }],
   colander: [{ v: 'black', ver: 'Black' }, { v: 'white', ver: 'White', ...W, price: 94 }, { v: 'lit', ver: 'RGB, black', glow: 1, price: 112, note: 'Triangle-cut steel front with light bars' }],
-  h5: [{ v: 'black', ver: 'Black' }, { v: 'white', ver: 'White', ...W }, { v: 'lit', ver: 'RGB, white', ...W, glow: 1, price: 119, note: 'Fine-mesh front, light strip inside' }],
+  h5: [{ v: 'black', ver: 'Black' }, { v: 'white', ver: 'White', ...W }, { v: 'lit', ver: 'RGB, white', ...W, glow: 1, price: 119, note: 'Fine-mesh front, light strip inside' }, { v: 'red', ver: 'Red', body: '#a5201d', hue: 'red', price: 99, note: 'Clean fine-mesh front, red shell' }],
   longhouse: [{ v: 'walnut', ver: 'Charcoal and walnut' }, { v: 'oak', ver: 'Chalk white and oak', slat: '#ffe2a8', ...W, style: 'oak', note: 'Real oak slats, brass buttons' }, { v: 'ash', ver: 'Black ash', slat: '#4a4644', style: 'ash', note: 'Black ash slats, brass buttons' }],
   aquarium: [{ v: 'black', ver: 'Black' }, { v: 'white', ver: 'White', ...W }, { v: 'lit', ver: 'RGB, black', glow: 1, price: 169, note: 'Glass front and side, lit base strips' }],
-  evo: [{ v: 'white', ver: 'White' }],
-  y60: [{ v: 'black', ver: 'Black' }, { v: 'white', ver: 'Snow white', ...W }, { v: 'red', ver: 'Black and red', body: '#a31c1c', price: 194, note: 'Wrap-around glass, red shell' }],
+  evo: [{ v: 'white', ver: 'White', hue: 'white' }],
+  y60: [{ v: 'black', ver: 'Black' }, { v: 'white', ver: 'Snow white', ...W }, { v: 'red', ver: 'Black and red', body: '#a31c1c', hue: 'red', price: 194, note: 'Wrap-around glass, red shell' }],
 };
 export const versionId = (base, i) => i ? `${base}:${VERSIONS[base][i].v}` : base;
 export function part(cat, id) {
@@ -128,7 +134,12 @@ export function clash(cat, p, b) {
 
 export const GAMES = { turnip: 'Turnip Grand Prix', orbit: 'Hollow Orbit', cinder: 'Cinder Vale' };
 const soft = (a, b) => (a ** -5 + b ** -5) ** -.2;   // smooth minimum: whichever is slower sets the pace
+export const PACE = { turnip: [3.7, 4.2], orbit: [2.1, 1.75], cinder: [1.7, 1.05] };   // frames from one point of processor and of graphics card
+const pace = (game, c, g) => soft(c * PACE[game][0], g * PACE[game][1]);
 export const watts = b => (b.cpu?.tdp || 0) + (b.gpu?.tdp || 0) + 60;
+
+// How loud each part is, in dB
+export const sounds = (b, gpuT) => ({ cooler: b.cooler.db * (.75 + Math.min(1.25, b.cpu.tdp / b.cooler.cap + .35) * .25), gpu: b.gpu.db + Math.max(0, gpuT - 66) * .3, psu: b.psu.db, storage: b.storage.db, fans: b.fans?.db || 0 });
 
 export function measure(b, paste = .5, { film, slowRam } = {}) {
   const mem = b.ram ? (b.ram.gb >= 32 ? 1.03 : 1) * (.94 + (slowRam ? b.ram.mem === 'DDR4' ? 2133 : 4800 : b.ram.mhz) / 64000) * (slowRam ? .95 : 1) : 1;
@@ -137,40 +148,73 @@ export function measure(b, paste = .5, { film, slowRam } = {}) {
   const cpuT = Math.round(29 + 46 * b.cpu.tdp / b.cooler.cap + hot * 2.2 + off + stuck);
   const gpuT = Math.round(41 + b.gpu.tdp / 14 + hot * 3);
   const slow = cpuT > 90 ? 1 - Math.min(.35, (cpuT - 90) * .02) : 1, c = b.cpu.g * mem * slow, g = b.gpu.g;
-  const load = Math.min(1.25, b.cpu.tdp / b.cooler.cap + .35);
-  const src = [18, b.cooler.db * (.75 + load * .25), b.gpu.db + Math.max(0, gpuT - 66) * .3, b.psu.db, b.storage.db, b.fans?.db || 0];
-  const noise = Math.round(10 * Math.log10(src.reduce((s, d) => s + 10 ** (d / 10), 0)) - b.case.damp);
-  const fps = { turnip: Math.round(soft(c * 3.7, g * 4.2)), orbit: Math.round(soft(c * 2.1, g * 1.75)), cinder: Math.round(soft(c * 1.7, g * 1.05)) };
+  const noise = Math.round(10 * Math.log10(Object.values(sounds(b, gpuT)).reduce((s, d) => s + 10 ** (d / 10), 10 ** 1.8)) - b.case.damp);
+  const fps = Object.fromEntries(Object.keys(PACE).map(k => [k, Math.round(pace(k, c, g))]));
   const render = Math.round(b.cpu.m * mem * slow);
   return { cpuT, gpuT, noise, fps, render, watts: watts(b), need: Math.ceil(watts(b) * 1.2 / 10) * 10, score: Math.round((fps.cinder * 34 + fps.orbit * 14 + render * 22) * (b.storage.mbs > 2000 ? 1.03 : 1)) };
 }
 export const cost = b => Object.values(b).reduce((s, p) => s + p.price, 0);
 export const glows = b => Object.values(b).filter(p => p.glow).length;
 
-const fps = (game, n) => ({ label: `${GAMES[game]} at ${n} fps or more`, short: GAMES[game], unit: 'fps', get: (b, m) => m?.fps[game], ok: v => v >= n });
+/* What clients ask for. k and n let the solver (solve.js) use a wish, and tag is the short name for small screens. */
 const R = {
-  fps, render: n => ({ label: `Render score of ${n} or more`, short: 'Render score', unit: '', get: (b, m) => m?.render, ok: v => v >= n }),
-  noise: n => ({ label: `No louder than ${n} dB`, short: 'Noise', unit: 'dB', get: (b, m) => m?.noise, ok: v => v <= n }),
-  temp: n => ({ label: `Processor stays under ${n} °C`, short: 'Processor heat', unit: '°C', get: (b, m) => m?.cpuT, ok: v => v < n }),
-  ram: n => ({ label: `${n} GB memory or more`, short: 'Memory', unit: 'GB', get: b => b.ram?.gb, ok: v => v >= n }),
-  tb: n => ({ label: `${n} TB storage or more`, short: 'Storage', unit: 'TB', get: b => b.storage?.tb, ok: v => v >= n }),
-  glow: n => ({ label: `At least ${n} lit parts`, short: 'Lit parts', unit: '', get: b => glows(b), ok: v => v >= n }),
-  style: (s, label) => ({ label, short: 'Case', unit: '', get: b => b.case?.name, ok: (v, b) => b.case?.style === s }),
+  fps: (game, n) => ({ k: 'fps', game, n, tag: `${{ turnip: 'Turnip', orbit: 'Orbit', cinder: 'Cinder' }[game]} ${n} fps`, top: (c, g) => pace(game, c, g), label: `${GAMES[game]} at ${n} fps or more`, short: GAMES[game], unit: 'fps', get: (b, m) => m?.fps[game], ok: v => v >= n }),
+  render: n => ({ k: 'render', n, tag: `Render ${n}`, label: `Render score of ${n} or more`, short: 'Render score', unit: '', get: (b, m) => m?.render, ok: v => v >= n }),
+  noise: n => ({ k: 'noise', n, tag: `${n} dB or less`, label: `No louder than ${n} dB`, short: 'Noise', unit: 'dB', get: (b, m) => m?.noise, ok: v => v <= n }),
+  temp: n => ({ k: 'temp', n, tag: `Under ${n} °C`, label: `Processor stays under ${n} °C`, short: 'Processor heat', unit: '°C', get: (b, m) => m?.cpuT, ok: v => v < n }),
+  ram: n => ({ k: 'ram', n, tag: `${n} GB memory`, label: `${n} GB memory or more`, short: 'Memory', unit: 'GB', get: b => b.ram?.gb, ok: v => v >= n }),
+  tb: n => ({ k: 'tb', n, tag: `${n} TB storage`, label: `${n} TB storage or more`, short: 'Storage', unit: 'TB', get: b => b.storage?.tb, ok: v => v >= n }),
+  glow: n => ({ k: 'glow', n, tag: `${n} lit parts`, label: `At least ${n} lit parts`, short: 'Lit parts', unit: '', get: b => glows(b), ok: v => v >= n }),
+  hue: (h, label) => ({ k: 'hue', n: h, tag: label.replace('A r', 'R').replace('A w', 'W'), label, short: 'Case', unit: '', get: b => b.case?.name, ok: (v, b) => b.case?.hue === h }),
+  wood: () => ({ k: 'style', n: 'wood', tag: 'Wooden front', label: 'A case with a wooden front', short: 'Case', unit: '', get: b => b.case?.name, ok: (v, b) => ['walnut', 'oak', 'ash'].includes(b.case?.style) }),
+  cost: n => ({ k: 'cost', n, tag: `£${n.toLocaleString('en-GB')} or less`, label: `Parts for £${n.toLocaleString('en-GB')} or less`, short: 'Parts', unit: '£', get: b => cost(b), ok: v => v <= n }),
 };
+// Every client can be helped in three ways. Each way has to leave lots of different PCs that work.
+const way = (name, hard, budget, fee, ...req) => ({ name, hard, budget, fee, req: [...req, R.cost(budget)] });
+export const HARD = ['Easy', 'Normal', 'Hard'];
 export const JOBS = [
-  { who: 'Priya', title: 'A first gaming PC', budget: 640, fee: 60, say: 'I’ve saved up all year. I mostly race turnips online with my cousins and I just want it to feel smooth.', req: [R.fps('turnip', 140), R.ram(16)] },
-  { who: 'Beatrix', title: 'The quiet study', budget: 700, fee: 75, say: 'My last computer sounded like a hairdryer. I would like to hear the clock. And room for forty years of photographs, please.', req: [R.noise(30), R.tb(1)] },
-  { who: 'Café Pomodoro', title: 'Something red for the counter', budget: 900, fee: 90, say: 'It sits by the till where everyone sees it. It has to be red, and the regulars play Hollow Orbit after closing.', req: [R.style('retro', 'A red case'), R.fps('orbit', 100)] },
-  { who: 'Dex', title: 'Lights, camera, lights', budget: 1350, fee: 120, say: 'Chat judges the setup before they judge me. Make it glow. Then make it fast.', req: [R.glow(4), R.fps('turnip', 240)] },
-  { who: 'Okafor & Lund', title: 'An architect’s render box', budget: 1450, fee: 150, say: 'We render overnight and it never finishes by breakfast. Cores and memory first. Nobody here plays games.', req: [R.render(130), R.ram(32), R.temp(80)] },
-  { who: 'Marguerite', title: 'The cutting room', budget: 1500, fee: 170, say: 'I edit documentaries in a wood-panelled room and I’m particular. It should look like furniture and behave like it.', req: [R.style('walnut', 'The walnut-fronted case'), R.render(105), R.tb(2), R.noise(31)] },
-  { who: 'Team Haywire', title: 'Tournament spare', budget: 1750, fee: 200, say: 'One machine, on stage, under hot lights. If it stutters we lose. If it overheats we also lose.', req: [R.fps('turnip', 340), R.temp(62), R.ram(32)] },
-  { who: 'Ines', title: 'The one she’s been dreaming of', budget: 2900, fee: 320, say: 'I finished my degree. I want Cinder Vale with everything switched on, and I want to stare at the machine as much as the screen.', req: [R.fps('cinder', 135), R.glow(5), R.noise(37), R.tb(2)] },
+  { who: 'Priya', title: 'A first gaming PC', say: 'I’ve saved up all year. I mostly race turnips online with my cousins and I just want it to feel smooth.', opts: [
+    way('Just smooth', 0, 700, 40, R.fps('turnip', 110)),
+    way('Room to grow', 1, 720, 60, R.fps('turnip', 140), R.ram(16)),
+    way('Pocket money', 2, 660, 100, R.fps('turnip', 170))] },
+  { who: 'Beatrix', title: 'The quiet study', say: 'My last computer sounded like a hairdryer. I would like to hear the clock. And room for forty years of photographs, please.', opts: [
+    way('No more hairdryer', 0, 750, 50, R.noise(36), R.tb(1)),
+    way('I want to hear the clock', 1, 820, 75, R.noise(33), R.tb(1)),
+    way('Every photograph I own', 2, 880, 120, R.noise(32), R.tb(2))] },
+  { who: 'Café Pomodoro', title: 'Something red for the counter', say: 'It sits by the till where everyone sees it. It has to be red, and the regulars play Hollow Orbit after closing.', opts: [
+    way('Anything red', 0, 950, 60, R.hue('red', 'A red case'), R.fps('orbit', 60)),
+    way('Red and ready to play', 1, 1150, 90, R.hue('red', 'A red case'), R.fps('orbit', 95)),
+    way('Red with lights', 2, 1500, 150, R.hue('red', 'A red case'), R.glow(3), R.fps('orbit', 120))] },
+  { who: 'Dex', title: 'Lights, camera, lights', say: 'Chat judges the setup before they judge me. Make it glow. Then make it fast.', opts: [
+    way('Make it glow', 0, 1400, 80, R.glow(2), R.fps('turnip', 150)),
+    way('Glow, then go', 1, 1600, 120, R.glow(3), R.fps('turnip', 210)),
+    way('Blind the chat', 2, 2100, 200, R.glow(5), R.fps('turnip', 250))] },
+  { who: 'Okafor & Lund', title: 'An architect’s render box', say: 'We render overnight and it never finishes by breakfast. Cores and memory first. Nobody here plays games.', opts: [
+    way('Done by breakfast', 0, 1250, 100, R.render(70), R.ram(32)),
+    way('Done by midnight', 1, 1550, 150, R.render(95), R.ram(32), R.temp(80)),
+    way('Done before tea', 2, 1900, 240, R.render(112), R.ram(64), R.temp(74))] },
+  { who: 'Marguerite', title: 'The cutting room', say: 'I edit documentaries in a wood-panelled room and I’m particular. It should look like furniture and behave like it.', opts: [
+    way('It should look like furniture', 0, 1200, 110, R.wood(), R.render(50)),
+    way('And hold all the film', 1, 1500, 170, R.wood(), R.render(75), R.tb(2)),
+    way('And never make a sound', 2, 1800, 270, R.wood(), R.render(95), R.tb(2), R.noise(33))] },
+  { who: 'Team Haywire', title: 'Tournament spare', say: 'One machine, on stage, under hot lights. If it stutters we lose. If it overheats we also lose.', opts: [
+    way('It must not crash', 0, 1700, 130, R.fps('turnip', 230), R.temp(76)),
+    way('No stutter, no heat', 1, 1950, 200, R.fps('turnip', 280), R.temp(70), R.ram(32)),
+    way('Under the stage lights', 2, 2300, 320, R.fps('turnip', 330), R.temp(62), R.ram(32))] },
+  { who: 'Ines', title: 'The one she’s been dreaming of', say: 'I finished my degree. I want Cinder Vale with everything switched on, and I want to stare at the machine as much as the screen.', opts: [
+    way('Everything switched on', 0, 2500, 200, R.fps('cinder', 100)),
+    way('White and bright', 1, 2900, 320, R.hue('white', 'A white case'), R.glow(3), R.fps('cinder', 110)),
+    way('No compromises', 2, 4300, 500, R.fps('cinder', 130), R.glow(4), R.tb(2))] },
 ];
-JOBS.forEach(j => j.req.push({ label: `Parts for £${j.budget.toLocaleString('en-GB')} or less`, short: 'Parts', unit: '£', get: b => cost(b), ok: v => v <= j.budget }));
 
 export const ROOM = {
   wall: [{ id: 'grey', name: 'Warm grey', c: '#8f8f8a', price: 0 }, { id: 'petrol', name: 'Petrol', c: '#17525a', price: 0 }, { id: 'brick', name: 'Brick red', c: '#8a3426', price: 80 }, { id: 'mustard', name: 'Mustard', c: '#b98316', price: 80 }, { id: 'plum', name: 'Plum', c: '#4b2742', price: 120 }],
   bench: [{ id: 'walnut', name: 'Walnut', c: '#ffffff', price: 0 }, { id: 'oak', name: 'Pale oak', c: '#ffe3b0', b: 2.1, price: 150 }, { id: 'ebony', name: 'Ebony', c: '#4a4542', price: 150 }],
   mat: [{ id: 'slate', name: 'Slate', c: '#3b4145', price: 0 }, { id: 'coral', name: 'Coral', c: '#d5583c', price: 60 }, { id: 'bone', name: 'Bone', c: '#d8d2c2', price: 60 }],
+};
+
+/* The laptop on the desk: what is in it, and how it runs */
+export const LAPTOP = {
+  spec: { cpu: { brand: 'Royzon', name: '7 PRO 5850U', cores: 8 }, gpu: { brand: 'AND', name: 'Raydeon Graphics', tdp: 28 }, ram: { gb: 16, mem: 'DDR4', mhz: 3200 }, storage: { brand: 'Samsong', name: 'PM9 512 GB', tb: .512, mbs: 3000, kind: 'm2' }, board: { brand: 'HQ', name: 'EliteBook 845' } },
+  m: { cpuT: 51, gpuT: 48, noise: 24, watts: 28, fps: { turnip: 60, orbit: 22, cinder: 14 } },
 };
