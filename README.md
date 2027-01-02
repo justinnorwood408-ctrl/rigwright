@@ -2,7 +2,7 @@
 
 A PC building game that runs in your browser. Take off the side panel, fit the parts, drive every screw, squeeze the thermal paste and run the cables. Put the system on it with a USB stick you make on the laptop. Then use the computer you built: it has its own desktop, web browser, game store and ten games.
 
-![A white gaming PC on a desk in late sunlight, next to a monitor and a keyboard](img/setups/sunlit.webp)
+![Rigwright: a white gaming PC glowing on a dark desk next to a purple light](img/cover.jpg)
 
 **[Play it online](https://claude.ai/artifact/EPsmHba6aKMsnEN63zah8T)**
 
